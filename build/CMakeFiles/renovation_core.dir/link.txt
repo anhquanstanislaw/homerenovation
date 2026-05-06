@@ -1,0 +1,2 @@
+/usr/bin/ar qc librenovation_core.a CMakeFiles/renovation_core.dir/src/utils/IdGenerator.cpp.o CMakeFiles/renovation_core.dir/src/contractor/ContractorManager.cpp.o CMakeFiles/renovation_core.dir/src/task/TaskManager.cpp.o CMakeFiles/renovation_core.dir/src/project/ProjectManager.cpp.o CMakeFiles/renovation_core.dir/src/company/RenovationCompany.cpp.o
+/usr/bin/ranlib librenovation_core.a

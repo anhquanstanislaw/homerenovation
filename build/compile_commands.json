@@ -1,0 +1,62 @@
+[
+{
+  "directory": "/Users/juan09/homerenovation/build",
+  "command": "/usr/bin/clang++  -I/Users/juan09/homerenovation/src -g -std=c++17 -arch arm64 -o CMakeFiles/renovation_core.dir/src/utils/IdGenerator.cpp.o -c /Users/juan09/homerenovation/src/utils/IdGenerator.cpp",
+  "file": "/Users/juan09/homerenovation/src/utils/IdGenerator.cpp",
+  "output": "CMakeFiles/renovation_core.dir/src/utils/IdGenerator.cpp.o"
+},
+{
+  "directory": "/Users/juan09/homerenovation/build",
+  "command": "/usr/bin/clang++  -I/Users/juan09/homerenovation/src -g -std=c++17 -arch arm64 -o CMakeFiles/renovation_core.dir/src/contractor/ContractorManager.cpp.o -c /Users/juan09/homerenovation/src/contractor/ContractorManager.cpp",
+  "file": "/Users/juan09/homerenovation/src/contractor/ContractorManager.cpp",
+  "output": "CMakeFiles/renovation_core.dir/src/contractor/ContractorManager.cpp.o"
+},
+{
+  "directory": "/Users/juan09/homerenovation/build",
+  "command": "/usr/bin/clang++  -I/Users/juan09/homerenovation/src -g -std=c++17 -arch arm64 -o CMakeFiles/renovation_core.dir/src/task/TaskManager.cpp.o -c /Users/juan09/homerenovation/src/task/TaskManager.cpp",
+  "file": "/Users/juan09/homerenovation/src/task/TaskManager.cpp",
+  "output": "CMakeFiles/renovation_core.dir/src/task/TaskManager.cpp.o"
+},
+{
+  "directory": "/Users/juan09/homerenovation/build",
+  "command": "/usr/bin/clang++  -I/Users/juan09/homerenovation/src -g -std=c++17 -arch arm64 -o CMakeFiles/renovation_core.dir/src/project/ProjectManager.cpp.o -c /Users/juan09/homerenovation/src/project/ProjectManager.cpp",
+  "file": "/Users/juan09/homerenovation/src/project/ProjectManager.cpp",
+  "output": "CMakeFiles/renovation_core.dir/src/project/ProjectManager.cpp.o"
+},
+{
+  "directory": "/Users/juan09/homerenovation/build",
+  "command": "/usr/bin/clang++  -I/Users/juan09/homerenovation/src -g -std=c++17 -arch arm64 -o CMakeFiles/renovation_core.dir/src/company/RenovationCompany.cpp.o -c /Users/juan09/homerenovation/src/company/RenovationCompany.cpp",
+  "file": "/Users/juan09/homerenovation/src/company/RenovationCompany.cpp",
+  "output": "CMakeFiles/renovation_core.dir/src/company/RenovationCompany.cpp.o"
+},
+{
+  "directory": "/Users/juan09/homerenovation/build",
+  "command": "/usr/bin/clang++  -I/Users/juan09/homerenovation/src -g -std=c++17 -arch arm64 -o CMakeFiles/renovation_demo.dir/src/main.cpp.o -c /Users/juan09/homerenovation/src/main.cpp",
+  "file": "/Users/juan09/homerenovation/src/main.cpp",
+  "output": "CMakeFiles/renovation_demo.dir/src/main.cpp.o"
+},
+{
+  "directory": "/Users/juan09/homerenovation/build",
+  "command": "/usr/bin/clang++  -I/Users/juan09/homerenovation/test -I/Users/juan09/homerenovation/src -g -std=c++17 -arch arm64 -o CMakeFiles/renovation_tests.dir/test/test_main.cpp.o -c /Users/juan09/homerenovation/test/test_main.cpp",
+  "file": "/Users/juan09/homerenovation/test/test_main.cpp",
+  "output": "CMakeFiles/renovation_tests.dir/test/test_main.cpp.o"
+},
+{
+  "directory": "/Users/juan09/homerenovation/build",
+  "command": "/usr/bin/clang++  -I/Users/juan09/homerenovation/test -I/Users/juan09/homerenovation/src -g -std=c++17 -arch arm64 -o CMakeFiles/renovation_tests.dir/test/ContractorManagerTest.cpp.o -c /Users/juan09/homerenovation/test/ContractorManagerTest.cpp",
+  "file": "/Users/juan09/homerenovation/test/ContractorManagerTest.cpp",
+  "output": "CMakeFiles/renovation_tests.dir/test/ContractorManagerTest.cpp.o"
+},
+{
+  "directory": "/Users/juan09/homerenovation/build",
+  "command": "/usr/bin/clang++  -I/Users/juan09/homerenovation/test -I/Users/juan09/homerenovation/src -g -std=c++17 -arch arm64 -o CMakeFiles/renovation_tests.dir/test/ProjectManagerTest.cpp.o -c /Users/juan09/homerenovation/test/ProjectManagerTest.cpp",
+  "file": "/Users/juan09/homerenovation/test/ProjectManagerTest.cpp",
+  "output": "CMakeFiles/renovation_tests.dir/test/ProjectManagerTest.cpp.o"
+},
+{
+  "directory": "/Users/juan09/homerenovation/build",
+  "command": "/usr/bin/clang++  -I/Users/juan09/homerenovation/test -I/Users/juan09/homerenovation/src -g -std=c++17 -arch arm64 -o CMakeFiles/renovation_tests.dir/test/TaskManagerTest.cpp.o -c /Users/juan09/homerenovation/test/TaskManagerTest.cpp",
+  "file": "/Users/juan09/homerenovation/test/TaskManagerTest.cpp",
+  "output": "CMakeFiles/renovation_tests.dir/test/TaskManagerTest.cpp.o"
+}
+]

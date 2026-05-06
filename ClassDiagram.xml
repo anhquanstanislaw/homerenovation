@@ -1,0 +1,199 @@
+<mxfile host="Electron" modified="2026-05-06T00:00:00.000Z" agent="Mozilla/5.0" version="24.0.0" type="device">
+  <diagram name="Home Renovation System - Class Diagram" id="c4acf3e1b0e40d1c">
+    <mxGraphModel dx="1200" dy="800" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1600" pageHeight="1200" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        
+        <!-- MAIN CLASS: RenovationCompany -->
+        <mxCell id="RenovationCompany" value="RenovationCompany" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=26;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;marginBottom=0;fillColor=#f0f0f0;" vertex="1" parent="1">
+          <mxGeometry x="650" y="50" width="300" height="300" as="geometry" />
+        </mxCell>
+        <mxCell id="RenovationCompany.attributes" value="- contractorMgr: ContractorManager&#xa;- taskMgr: TaskManager&#xa;- projectMgr: ProjectManager&#xa;- MAX_PROJECTS: int = 5" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;" vertex="1" parent="RenovationCompany">
+          <mxGeometry y="26" width="300" height="74" as="geometry" />
+        </mxCell>
+        <mxCell id="RenovationCompany.methods" value="+ RenovationCompany()&#xa;+ ~RenovationCompany()&#xa;+ hireContractor(name, spec, rate): Contractor*&#xa;+ fireContractor(id): bool&#xa;+ displayContractors()&#xa;+ createTask(desc, duration): RenovationTask*&#xa;+ assignTaskToContractor(taskId, contractorId): bool&#xa;+ completeTask(taskId): bool&#xa;+ displayTasks()&#xa;+ startProject(address, clientName): Project*&#xa;+ addTaskToProject(projectId, taskId): bool&#xa;+ getProjectCost(projectId): double&#xa;+ displayProjects()&#xa;+ displayCompanyStatus()&#xa;+ autoAssignContractors(projectId, spec)" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;" vertex="1" parent="RenovationCompany">
+          <mxGeometry y="100" width="300" height="200" as="geometry" />
+        </mxCell>
+        
+        <!-- CLASS: ContractorManager -->
+        <mxCell id="ContractorManager" value="ContractorManager" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=26;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;marginBottom=0;fillColor=#e8f5e9;" vertex="1" parent="1">
+          <mxGeometry x="50" y="400" width="320" height="340" as="geometry" />
+        </mxCell>
+        <mxCell id="ContractorManager.attributes" value="- head: Contractor*&#xa;- idGen: IdGenerator" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;" vertex="1" parent="ContractorManager">
+          <mxGeometry y="26" width="320" height="44" as="geometry" />
+        </mxCell>
+        <mxCell id="ContractorManager.methods" value="+ ContractorManager()&#xa;+ ~ContractorManager()&#xa;+ ContractorManager(const&amp;): copy constructor&#xa;+ operator=(const&amp;): copy assignment&#xa;+ contractor(name, spec, rate): Contractor*&#xa;+ getAllContractorsCollection(): vector&lt;Contractor*&gt;&#xa;+ findContractorByName(name): Contractor*&#xa;+ findContractorById(id): Contractor*&#xa;+ filterContractors(contractors, predicate): vector&#xa;+ findContractorsBySpecialization(spec, list): vector&#xa;+ findContractorsByMaxRate(rate, list): vector&#xa;+ deleteContractor(id): bool&#xa;+ deleteAllContractors()&#xa;+ displayContractor(c): static&#xa;+ displayContractorList()" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;" vertex="1" parent="ContractorManager">
+          <mxGeometry y="70" width="320" height="270" as="geometry" />
+        </mxCell>
+        
+        <!-- STRUCT: Contractor -->
+        <mxCell id="Contractor" value="Contractor" style="swimlane;fontStyle=0;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=26;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;marginBottom=0;fillColor=#fff3e0;" vertex="1" parent="1">
+          <mxGeometry x="50" y="800" width="250" height="100" as="geometry" />
+        </mxCell>
+        <mxCell id="Contractor.attributes" value="+ id: uint32_t&#xa;+ data: ContractorData&#xa;+ next: Contractor*" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;" vertex="1" parent="Contractor">
+          <mxGeometry y="26" width="250" height="74" as="geometry" />
+        </mxCell>
+        
+        <!-- STRUCT: ContractorData -->
+        <mxCell id="ContractorData" value="ContractorData" style="swimlane;fontStyle=0;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=26;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;marginBottom=0;fillColor=#fff3e0;" vertex="1" parent="1">
+          <mxGeometry x="350" y="800" width="250" height="100" as="geometry" />
+        </mxCell>
+        <mxCell id="ContractorData.attributes" value="+ name: char*&#xa;+ specialization: char*&#xa;+ hourlyRate: double" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;" vertex="1" parent="ContractorData">
+          <mxGeometry y="26" width="250" height="74" as="geometry" />
+        </mxCell>
+        
+        <!-- CLASS: TaskManager -->
+        <mxCell id="TaskManager" value="TaskManager" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=26;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;marginBottom=0;fillColor=#e1f5fe;" vertex="1" parent="1">
+          <mxGeometry x="420" y="400" width="340" height="340" as="geometry" />
+        </mxCell>
+        <mxCell id="TaskManager.attributes" value="- head: RenovationTask*&#xa;- idGen: IdGenerator" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;" vertex="1" parent="TaskManager">
+          <mxGeometry y="26" width="340" height="44" as="geometry" />
+        </mxCell>
+        <mxCell id="TaskManager.methods" value="+ TaskManager()&#xa;+ ~TaskManager()&#xa;+ TaskManager(const&amp;): copy constructor&#xa;+ operator=(const&amp;): copy assignment&#xa;+ createTask(desc, duration): RenovationTask*&#xa;+ getAllTasksCollection(): vector&lt;RenovationTask*&gt;&#xa;+ findTaskById(id): RenovationTask*&#xa;+ findTasksByStatus(status): vector&#xa;+ findTasksByContractor(contractorId): vector&#xa;+ filterTasks(tasks, predicate): vector&#xa;+ updateTaskStatus(id, status): bool&#xa;+ assignContractor(taskId, contractor): bool&#xa;+ unassignContractor(taskId): bool&#xa;+ calculateTaskCost(taskId): double&#xa;+ deleteTask(id): bool&#xa;+ deleteAllTasks()&#xa;+ displayTask(t): static&#xa;+ displayTaskList()" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;" vertex="1" parent="TaskManager">
+          <mxGeometry y="70" width="340" height="270" as="geometry" />
+        </mxCell>
+        
+        <!-- STRUCT: RenovationTask -->
+        <mxCell id="RenovationTask" value="RenovationTask" style="swimlane;fontStyle=0;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=26;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;marginBottom=0;fillColor=#fff3e0;" vertex="1" parent="1">
+          <mxGeometry x="420" y="800" width="290" height="100" as="geometry" />
+        </mxCell>
+        <mxCell id="RenovationTask.attributes" value="+ id: uint32_t&#xa;+ data: RenovationTaskData&#xa;+ next: RenovationTask*" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;" vertex="1" parent="RenovationTask">
+          <mxGeometry y="26" width="290" height="74" as="geometry" />
+        </mxCell>
+        
+        <!-- STRUCT: RenovationTaskData -->
+        <mxCell id="RenovationTaskData" value="RenovationTaskData" style="swimlane;fontStyle=0;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=26;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;marginBottom=0;fillColor=#fff3e0;" vertex="1" parent="1">
+          <mxGeometry x="760" y="800" width="290" height="120" as="geometry" />
+        </mxCell>
+        <mxCell id="RenovationTaskData.attributes" value="+ description: char*&#xa;+ estimatedDuration: double&#xa;+ status: TaskStatus&#xa;+ assignedContractor: Contractor*" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;" vertex="1" parent="RenovationTaskData">
+          <mxGeometry y="26" width="290" height="94" as="geometry" />
+        </mxCell>
+        
+        <!-- CLASS: ProjectManager -->
+        <mxCell id="ProjectManager" value="ProjectManager" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=26;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;marginBottom=0;fillColor=#f3e5f5;" vertex="1" parent="1">
+          <mxGeometry x="820" y="400" width="340" height="340" as="geometry" />
+        </mxCell>
+        <mxCell id="ProjectManager.attributes" value="- head: Project*&#xa;- idGen: IdGenerator&#xa;- taskManager: TaskManager*&#xa;- MAX_PROJECTS: int = 5" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;" vertex="1" parent="ProjectManager">
+          <mxGeometry y="26" width="340" height="74" as="geometry" />
+        </mxCell>
+        <mxCell id="ProjectManager.methods" value="+ ProjectManager(taskManager = nullptr)&#xa;+ ~ProjectManager()&#xa;+ ProjectManager(const&amp;): copy constructor&#xa;+ operator=(const&amp;): copy assignment&#xa;+ project(address, clientName): Project*&#xa;+ getAllProjectsCollection(): vector&lt;Project*&gt;&#xa;+ findProjectByAddress(address): Project*&#xa;+ findProjectById(id): Project*&#xa;+ filterProjects(projects, predicate): vector&#xa;+ findProjectsByClient(clientName, list): vector&#xa;+ addTaskToProject(projectId, task): bool (2 overloads)&#xa;+ removeTaskFromProject(projectId, taskId): bool&#xa;+ getProjectTaskCount(projectId): int&#xa;+ calculateProjectCost(projectId): double&#xa;+ deleteProject(id): bool&#xa;+ deleteAllProjects()&#xa;+ displayProject(p): static&#xa;+ displayProjectList()&#xa;+ setTaskManager(mgr)" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;" vertex="1" parent="ProjectManager">
+          <mxGeometry y="100" width="340" height="240" as="geometry" />
+        </mxCell>
+        
+        <!-- STRUCT: Project -->
+        <mxCell id="Project" value="Project" style="swimlane;fontStyle=0;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=26;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;marginBottom=0;fillColor=#fff3e0;" vertex="1" parent="1">
+          <mxGeometry x="1080" y="800" width="270" height="100" as="geometry" />
+        </mxCell>
+        <mxCell id="Project.attributes" value="+ id: uint32_t&#xa;+ data: ProjectData&#xa;+ next: Project*" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;" vertex="1" parent="Project">
+          <mxGeometry y="26" width="270" height="74" as="geometry" />
+        </mxCell>
+        
+        <!-- STRUCT: ProjectData -->
+        <mxCell id="ProjectData" value="ProjectData" style="swimlane;fontStyle=0;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=26;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;marginBottom=0;fillColor=#fff3e0;" vertex="1" parent="1">
+          <mxGeometry x="1380" y="800" width="310" height="100" as="geometry" />
+        </mxCell>
+        <mxCell id="ProjectData.attributes" value="+ propertyAddress: char*&#xa;+ clientName: char*&#xa;+ tasks: vector&lt;RenovationTask*&gt;" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;" vertex="1" parent="ProjectData">
+          <mxGeometry y="26" width="310" height="74" as="geometry" />
+        </mxCell>
+        
+        <!-- CLASS: IdGenerator -->
+        <mxCell id="IdGenerator" value="IdGenerator" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=26;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;marginBottom=0;fillColor=#fce4ec;" vertex="1" parent="1">
+          <mxGeometry x="1200" y="400" width="250" height="140" as="geometry" />
+        </mxCell>
+        <mxCell id="IdGenerator.attributes" value="- nextId: uint32_t" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;" vertex="1" parent="IdGenerator">
+          <mxGeometry y="26" width="250" height="44" as="geometry" />
+        </mxCell>
+        <mxCell id="IdGenerator.methods" value="+ IdGenerator()&#xa;+ generateId(): uint32_t&#xa;+ reset()" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;" vertex="1" parent="IdGenerator">
+          <mxGeometry y="70" width="250" height="70" as="geometry" />
+        </mxCell>
+        
+        <!-- ENUM: TaskStatus -->
+        <mxCell id="TaskStatus" value="&lt;&lt;enum&gt;&gt;&#xa;TaskStatus" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=50;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;marginBottom=0;fillColor=#e0e0e0;" vertex="1" parent="1">
+          <mxGeometry x="1200" y="600" width="180" height="140" as="geometry" />
+        </mxCell>
+        <mxCell id="TaskStatus.values" value="PENDING&#xa;ACTIVE&#xa;COMPLETED" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;" vertex="1" parent="TaskStatus">
+          <mxGeometry y="50" width="180" height="90" as="geometry" />
+        </mxCell>
+        
+        <!-- RELATIONSHIPS -->
+        
+        <!-- RenovationCompany uses ContractorManager -->
+        <mxCell id="rel1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;dashed=0;dashPattern=1 4;" edge="1" parent="1" source="RenovationCompany" target="ContractorManager">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        
+        <!-- RenovationCompany uses TaskManager -->
+        <mxCell id="rel2" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;dashed=0;dashPattern=1 4;" edge="1" parent="1" source="RenovationCompany" target="TaskManager">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        
+        <!-- RenovationCompany uses ProjectManager -->
+        <mxCell id="rel3" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;dashed=0;dashPattern=1 4;" edge="1" parent="1" source="RenovationCompany" target="ProjectManager">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        
+        <!-- ContractorManager uses Contractor -->
+        <mxCell id="rel4" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;" edge="1" parent="1" source="ContractorManager" target="Contractor">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        
+        <!-- ContractorManager uses IdGenerator -->
+        <mxCell id="rel5" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;dashed=0;dashPattern=1 4;" edge="1" parent="1" source="ContractorManager" target="IdGenerator">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        
+        <!-- Contractor uses ContractorData -->
+        <mxCell id="rel6" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;" edge="1" parent="1" source="Contractor" target="ContractorData">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        
+        <!-- TaskManager uses RenovationTask -->
+        <mxCell id="rel7" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;" edge="1" parent="1" source="TaskManager" target="RenovationTask">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        
+        <!-- TaskManager uses IdGenerator -->
+        <mxCell id="rel8" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;dashed=0;dashPattern=1 4;" edge="1" parent="1" source="TaskManager" target="IdGenerator">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        
+        <!-- RenovationTask uses RenovationTaskData -->
+        <mxCell id="rel9" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;" edge="1" parent="1" source="RenovationTask" target="RenovationTaskData">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        
+        <!-- RenovationTaskData uses TaskStatus -->
+        <mxCell id="rel10" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;dashed=0;dashPattern=1 4;" edge="1" parent="1" source="RenovationTaskData" target="TaskStatus">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        
+        <!-- ProjectManager uses Project -->
+        <mxCell id="rel11" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;" edge="1" parent="1" source="ProjectManager" target="Project">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        
+        <!-- ProjectManager uses IdGenerator -->
+        <mxCell id="rel12" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;dashed=0;dashPattern=1 4;" edge="1" parent="1" source="ProjectManager" target="IdGenerator">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        
+        <!-- ProjectManager uses TaskManager -->
+        <mxCell id="rel13" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;dashed=0;dashPattern=1 4;" edge="1" parent="1" source="ProjectManager" target="TaskManager">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        
+        <!-- Project uses ProjectData -->
+        <mxCell id="rel14" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;" edge="1" parent="1" source="Project" target="ProjectData">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        
+        <!-- ProjectData uses RenovationTask -->
+        <mxCell id="rel15" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;dashed=0;dashPattern=1 4;" edge="1" parent="1" source="ProjectData" target="RenovationTask">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

@@ -1,0 +1,1 @@
+/usr/bin/clang++ -g -arch arm64 -Wl,-search_paths_first -Wl,-headerpad_max_install_names CMakeFiles/renovation_demo.dir/src/main.cpp.o -o renovation_demo  librenovation_core.a

@@ -1,0 +1,6 @@
+/Users/juan09/homerenovation/build/CMakeFiles/renovation_core.dir
+/Users/juan09/homerenovation/build/CMakeFiles/renovation_demo.dir
+/Users/juan09/homerenovation/build/CMakeFiles/renovation_tests.dir
+/Users/juan09/homerenovation/build/CMakeFiles/test.dir
+/Users/juan09/homerenovation/build/CMakeFiles/edit_cache.dir
+/Users/juan09/homerenovation/build/CMakeFiles/rebuild_cache.dir
